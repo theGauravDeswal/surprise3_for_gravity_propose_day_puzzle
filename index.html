@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 2 – Gravity Doors</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom right, #fbefff, #fff0f5);
+  text-align: center;
+  padding-top: 60px;
+  overflow-x: hidden;
+}
+
+h1 {
+  color: #7b2cbf;
+}
+
+.door-container {
+  margin-top: 40px;
+}
+
+.door {
+  display: inline-block;
+  width: 200px;
+  height: 250px;
+  margin: 20px;
+  border-radius: 12px;
+  background: white;
+  border: 3px solid #7b2cbf;
+  line-height: 220px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+  color: #7b2cbf;
+}
+
+.door:hover {
+  transform: scale(1.05);
+  background: #f3d9ff;
+}
+
+#sentence {
+  margin-top: 30px;
+  font-size: 22px;
+  min-height: 40px;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 20px;
+  color: #5a189a;
+}
+
+/* Styled unlock message */
+#romanticMsg {
+  display: none;
+  font-size: 24px;
+  margin-top: 30px;
+  color: #7b2cbf;
+}
+
+#unlockLetter {
+  font-size: 32px;
+  color: #d63384;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px rgba(214,51,132,0.4);
+}
+
+/* Lily rain */
+.lily {
+  position: fixed;
+  top: -50px;
+  font-size: 30px;
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0.8;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚪 Choose the Door That Feels Like YOU 🚪</h1>
+<p>Only one door matches your world each time.</p>
+
+<div id="doors" class="door-container"></div>
+
+<div id="sentence"></div>
+<div id="result"></div>
+
+<div id="romanticMsg">
+  <div id="unlockLetter">You unlocked today’s letter: U 💜</div>
+
+  Some people enter life quietly.<br>
+  Some people bring magic with them.<br><br>
+
+  You don’t follow stories.<br>
+  You become one.<br><br>
+
+  <b>Happy Propose Day 🌙</b><br>
+  Today isn’t about asking anything…<br>
+  It’s about celebrating the rare kind of soul you are.
+</div>
+
+<script>
+const stages = [
+  { correctWord: "You", options: ["White Lilies", "Traffic Noise", "Dust"] },
+  { correctWord: "are", options: ["Galaxy & Stars", "Crowded Office", "Alarm Clock"] },
+  { correctWord: "special", options: ["Magic & Sparkle", "Ordinary Days", "Grey Walls"] },
+  { correctWord: "because", options: ["Stories & Meaning", "Office meetings", "Empty Talks"] },
+  { correctWord: "you", options: ["Depth and intimacy", "Cold Silence", "Shouting"] },
+  { correctWord: "are", options: ["Living Fully", "Just Existing", "Hiding"] },
+  { correctWord: "you", options: ["Love me like you do", "Casual", "No Connection"] }
+];
+
+let stageIndex = 0;
+let formedSentence = "";
+
+function showDoors() {
+  const container = document.getElementById("doors");
+  container.innerHTML = "";
+
+  stages[stageIndex].options.forEach(option => {
+    const door = document.createElement("div");
+    door.className = "door";
+    door.innerText = option;
+    door.onclick = () => chooseDoor(option);
+    container.appendChild(door);
+  });
+}
+
+function chooseDoor(option) {
+  const correctOptions = stages[stageIndex].options[0];
+
+  if(option === correctOptions) {
+    formedSentence += stages[stageIndex].correctWord + " ";
+    document.getElementById("sentence").innerText = formedSentence;
+    document.getElementById("result").innerText = "";
+    stageIndex++;
+
+    if(stageIndex < stages.length) {
+      showDoors();
+    } else {
+      unlockMessage();
+    }
+  } else {
+    document.getElementById("result").innerText = "Not this door… listen to your heart 💭";
+  }
+}
+
+function unlockMessage() {
+  document.getElementById("doors").style.display = "none";
+  document.getElementById("romanticMsg").style.display = "block";
+  startLilyShower();
+}
+
+function startLilyShower() {
+  setInterval(() => {
+    const lily = document.createElement("div");
+    lily.classList.add("lily");
+    lily.innerHTML = "🤍🌸";
+    lily.style.left = Math.random() * 100 + "vw";
+    lily.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(lily);
+
+    setTimeout(() => {
+      lily.remove();
+    }, 6000);
+  }, 200);
+}
+
+showDoors();
+</script>
+
+</body>
+</html>
